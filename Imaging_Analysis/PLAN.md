@@ -13,7 +13,7 @@ Updated: 18 December 2026.
 - [x] Check real CPU inference: frame 100 of CC/Donor_1/04_CC1 produces 50 NK masks, using 4.11 GiB peak RAM and 8.66 seconds inference/mask dynamics.
 - [x] Transfer and checksum-verify 57 source/configuration files; pass 75 Python checks on SSH lab and a 36-channel-frame CUDA pilot across four videos. Confirm editor/BF/source compatibility.
 - [x] Launch `segmentation_lab_002` in tmux `imaging-segmentation-002` at 15:13 UTC on 18 December; verify the first three committed channel frames. One Quadro RTX 5000 and four CPU threads; pilot peaks 2.28 GiB GPU / 2.70 GiB RAM. `LAB_PROGRESS.txt` points to the new run.
-- [ ] Push only source, configurations, tests and documentation to the existing Git remote.
+- [x] Push 57 source/configuration/test/documentation files to `sthsci/Barracuda` main as `0cc6ef35`; exclude imaging data, weights, masks, annotations, environments, logs and generated reports.
 - [ ] Complete the new 35-video run, inspect QC flags, download it as a separate editor batch and assess mask accuracy.
 
 Historical records below describe their original settings. Updating local HPC
