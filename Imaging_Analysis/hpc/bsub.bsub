@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+"""Imperial PBS submission interface, following the zebrafish bsub.bsub pattern."""
+from workflow import main
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Imaging · Mask review</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<svg class="icon-definitions" aria-hidden="true"><defs>
+<symbol id="i-select" viewBox="0 0 24 24"><path d="M5 3l14 10-7 1-3 7z"/></symbol>
+<symbol id="i-paint" viewBox="0 0 24 24"><path d="M10 14L20 4l-3-2L8 13M8 13c-5-1-5 4-6 7 4 1 8-1 8-4z"/></symbol>
+<symbol id="i-erase" viewBox="0 0 24 24"><path d="M3 13L13 3a2 2 0 013 0l5 5a2 2 0 010 3L11 21H7zM8 8l9 9M11 21h11"/></symbol>
+<symbol id="i-contour" viewBox="0 0 24 24"><path d="M5 5l14 2-2 13-14-4z"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="17" cy="20" r="2"/><circle cx="3" cy="16" r="2"/></symbol>
+<symbol id="i-redraw" viewBox="0 0 24 24"><path d="M20 9a8 8 0 10-1 9M20 3v6h-6M8 15l1-4 7-7 3 3-7 7z"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="M12 2v20M8 5H5a3 3 0 00-3 3v8a3 3 0 003 3h3M16 5h3a3 3 0 013 3v8a3 3 0 01-3 3h-3" stroke-dasharray="3 2"/></symbol>
+<symbol id="i-merge" viewBox="0 0 24 24"><path d="M3 3v5c0 4 9 3 9 8v6M21 3v5c0 4-9 3-9 8M8 18l4 4 4-4"/></symbol>
+<symbol id="i-pan" viewBox="0 0 24 24"><path d="M7 12V5a2 2 0 014 0v6-8a2 2 0 014 0v8-6a2 2 0 014 0v7-3a2 2 0 014 0v6c0 4-3 7-7 7h-2c-3 0-4-2-6-5l-3-4a2 2 0 013-2z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="i-fit" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5M7 7h10v10H7z"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L3 10l5 5M3 10h10a7 7 0 017 7"/></symbol>
+<symbol id="i-redo" viewBox="0 0 24 24"><path d="M16 5l5 5-5 5M21 10H11a7 7 0 00-7 7"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-delete" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+</defs></svg>
+<header><div><h1>Mask review</h1><p id="run-label">NK · tumour · death reporter</p><p id="source-label" class="source-label">Loading prediction source…</p></div><label>Your name <input id="reviewer" placeholder="Name for saved corrections" autocomplete="name"></label><button id="save" class="primary">Save changes</button></header>
+<main>
+<aside class="display-panel" aria-label="Channels and display">
+  <section class="batch-panel" aria-label="Segmentation source">
+    <label>Segmentation batch<select id="run" aria-label="Segmentation batch"></select></label>
+    <p id="batch-source" class="muted"></p><button id="refresh-runs" class="small-button">Refresh batches</button>
+    <p id="batch-availability" class="muted"></p>
+  </section>
+  <label>Video<select id="video"></select></label>
+  <section class="layers-panel" aria-label="Visible image and mask layers">
+    <h2>Layers shown</h2><p class="muted">Select a channel name to adjust its display.</p>
+    <div class="layer-row"><button id="display0" class="nk" aria-pressed="false">NK</button><select id="layer-mode0" aria-label="NK visibility"><option value="both">Image + masks</option><option value="image">Image only</option><option value="masks">Masks only</option><option value="hidden">Hidden</option></select></div>
+    <div class="layer-row"><button id="display1" class="tumour" aria-pressed="false">Tumour</button><select id="layer-mode1" aria-label="Tumour visibility"><option value="both">Image + masks</option><option value="image">Image only</option><option value="masks">Masks only</option><option value="hidden">Hidden</option></select></div>
+    <div class="layer-row"><button id="display2" class="death" aria-pressed="false">Death</button><select id="layer-mode2" aria-label="Death visibility"><option value="both">Image + masks</option><option value="image">Image only</option><option value="masks">Masks only</option><option value="hidden">Hidden</option></select></div>
+    <div class="layer-row"><button id="display3" aria-pressed="false">BF</button><select id="layer-mode3" aria-label="Brightfield visibility"><option value="image">Image only</option><option value="hidden">Hidden</option></select></div>
+    <p id="bf-status" class="muted">Brightfield is a reference image; it has no masks.</p>
+  </section>
+  <label>Fluorescence image<select id="image-source"><option value="raw">Raw fluorescence</option><option value="normalized">Segmentation input</option></select></label>
+  <section class="display-controls" aria-label="Channel intensity controls">
+    <h2 id="display-channel-title">NK display</h2><p id="intensity-units" class="muted"></p>
+    <label for="low-value">Low intensity</label><div class="range-row"><input id="low-range" type="range" min="0" max="65535" value="0" aria-label="Low intensity slider"><input id="low-value" type="number" step="any" value="0" aria-label="Low intensity value"></div>
+    <label for="high-value">High intensity</label><div class="range-row"><input id="high-range" type="range" min="0" max="65535" value="65535" aria-label="High intensity slider"><input id="high-value" type="number" step="any" value="65535" aria-label="High intensity value"></div>
+    <label for="channel-brightness">Brightness <output id="brightness-value">0.00</output></label><input id="channel-brightness" type="range" min="-0.5" max="0.5" step="0.01" value="0">
+    <label for="channel-contrast">Contrast <output id="contrast-value">1.00×</output></label><input id="channel-contrast" type="range" min="0.1" max="5" step="0.05" value="1">
+    <div class="button-row"><button id="auto-range">Auto limits</button><button id="reset-display">Reset channel</button></div>
+    <p id="display-error" class="error-text" role="status" hidden></p>
+    <div id="mask-display-controls">
+    <label for="mask-style">Mask style</label><select id="mask-style"><option value="contours">Contours</option><option value="filled">Filled masks</option><option value="both">Contours + fill</option></select>
+    <label for="contour-opacity">Contour opacity <output id="contour-opacity-value">100%</output></label><input id="contour-opacity" type="range" min="0" max="1" step="0.01" value="1">
+    <label for="fill-opacity">Fill opacity <output id="fill-opacity-value">35%</output></label><input id="fill-opacity" type="range" min="0" max="1" step="0.01" value="0.35">
+    <label for="outline-preset">Mask colour</label><div class="colour-row"><select id="outline-preset" aria-label="Outline colour preset"></select><input id="outline-color" type="color" value="#2d69ff" aria-label="Custom contour colour" title="Choose a custom contour colour"></div>
+    </div>
+    <div id="bf-display-controls" hidden><label for="image-opacity">BF image opacity <output id="image-opacity-value">45%</output></label><input id="image-opacity" type="range" min="0" max="1" step="0.01" value="0.45"></div>
+    <p id="preference-status" class="muted" role="status">Display preferences load with this batch.</p><button id="retry-preferences" hidden>Retry saving preferences</button>
+    <p class="muted">View settings never change mask pixels.</p>
+  </section>
+  <fieldset><legend>Mask comparison</legend><label class="inline"><input id="original" type="checkbox"> Show original predictions</label><label class="inline"><input id="show-differences" type="checkbox"> Highlight edited pixels in yellow</label></fieldset>
+</aside>
+<section class="workspace" aria-label="Image and timeline">
+  <div id="view-state" class="editing-banner" aria-live="polite">Loading layers…</div>
+  <div class="view-toolbar"><div class="zoom-controls" role="group" aria-label="Image zoom"><button id="zoom-out" aria-label="Zoom out" title="Zoom out (−)"><svg class="icon"><use href="#i-minus"/></svg></button><label class="zoom-number"><input id="zoom" type="number" min="10" max="1600" step="1" value="100" aria-label="Zoom percentage"><span>%</span></label><button id="zoom-in" aria-label="Zoom in" title="Zoom in (+)"><svg class="icon"><use href="#i-plus"/></svg></button><button id="fit" title="Fit image (0)"><svg class="icon"><use href="#i-fit"/></svg>Fit image</button><button id="zoom-reset" title="Show image at its native size">100%</button></div><span class="view-help">Scroll / pinch to zoom · Space + drag to pan</span></div>
+  <div id="canvas-wrap"><canvas id="canvas" aria-label="Brightfield, fluorescence and editable cell masks" tabindex="0"></canvas></div>
+  <section class="timeline-panel" aria-label="Time-lapse navigation"><div class="timeline-heading"><button id="previous" title="Previous available frame (Left / Up)" aria-keyshortcuts="ArrowLeft ArrowUp">← Previous</button><label id="time-label" for="time">Frame</label><button id="next" title="Next available frame (Right / Down)" aria-keyshortcuts="ArrowRight ArrowDown">Next →</button></div><input id="time" type="range" min="0" max="0" value="0"><div class="timeline-footer"><p id="coverage" class="muted"></p><label>Go to frame <input id="frame-number" type="number" min="0" step="1" value="0"></label></div><p class="muted frame-shortcut-help">← / ↑ previous frame · → / ↓ next frame · Save edits before changing frames.</p></section>
+  <div id="message" role="status" aria-live="polite">Loading images…</div>
+</section>
+<aside class="right-panel" aria-label="Mask editing and review">
+ <section class="tool-panel" aria-label="Mask editing tools">
+  <fieldset class="active-edit-channel"><legend>Active editing channel</legend><div class="channel-buttons"><button id="channel0" class="nk">NK</button><button id="channel1" class="tumour">Tumour</button><button id="channel2" class="death">Death</button></div><p class="muted">Edits affect only this channel in the current frame. Brightfield is never edited.</p></fieldset>
+  <div class="panel-heading"><h2>Mask tools</h2><span id="editing-channel-label" class="muted">Editing NK</span></div>
+  <div class="tool-grid" role="group" aria-label="Choose an editing tool">
+   <button data-tool="select" aria-pressed="true" title="Select a cell (1 / V)" aria-keyshortcuts="1 V"><svg class="icon"><use href="#i-select"/></svg><span>Select</span><kbd aria-hidden="true">1</kbd></button>
+   <button data-tool="pan" aria-pressed="false" title="Move the image; Space + drag also pans (2 / H)" aria-keyshortcuts="2 H"><svg class="icon"><use href="#i-pan"/></svg><span>Move image</span><kbd aria-hidden="true">2</kbd></button>
+   <button data-tool="paint" aria-pressed="false" title="Paint a new or selected cell (3 / B)" aria-keyshortcuts="3 B"><svg class="icon"><use href="#i-paint"/></svg><span>Paint</span><kbd aria-hidden="true">3</kbd></button>
+   <button data-tool="erase" aria-pressed="false" title="Erase pixels from the selected cell (4 / E)" aria-keyshortcuts="4 E"><svg class="icon"><use href="#i-erase"/></svg><span>Erase</span><kbd aria-hidden="true">4</kbd></button>
+   <button data-tool="contour" aria-pressed="false" title="Draw a new cell boundary (5 / P)" aria-keyshortcuts="5 P"><svg class="icon"><use href="#i-contour"/></svg><span>Draw contour</span><kbd aria-hidden="true">5</kbd></button>
+   <button data-tool="redraw" aria-pressed="false" title="Replace the selected cell boundary (6 / R)" aria-keyshortcuts="6 R"><svg class="icon"><use href="#i-redraw"/></svg><span>Replace contour</span><kbd aria-hidden="true">6</kbd></button>
+   <button data-tool="split" aria-pressed="false" title="Cut one cell into separate masks (7 / X)" aria-keyshortcuts="7 X"><svg class="icon"><use href="#i-split"/></svg><span>Split</span><kbd aria-hidden="true">7</kbd></button>
+   <button data-tool="merge" aria-pressed="false" title="Join selected cells (8 / M)" aria-keyshortcuts="8 M"><svg class="icon"><use href="#i-merge"/></svg><span>Merge</span><kbd aria-hidden="true">8</kbd></button>
+  </div>
+  <label class="tool-select" hidden>Tool <select id="tool"><option value="select">Select cell</option><option value="pan">Move image</option><option value="paint">Paint</option><option value="erase">Erase</option><option value="contour">Draw new contour</option><option value="redraw">Replace contour</option><option value="split">Split cell</option><option value="merge">Merge cells</option></select></label>
+  <div class="button-row tool-actions"><button id="new" title="New cell (9 / N)" aria-keyshortcuts="9 N"><svg class="icon"><use href="#i-plus"/></svg>New cell<kbd aria-hidden="true">9</kbd></button><label>Brush <input id="brush" type="number" min="1" max="80" value="5"> px</label></div>
+  <button id="finish" title="Finish contour or merge (Enter)" aria-keyshortcuts="Enter" class="wide"><svg class="icon"><use href="#i-check"/></svg>Finish contour / merge<kbd aria-hidden="true">Enter</kbd></button>
+  <div class="button-row"><button id="undo" title="Undo (⌘Z / Ctrl+Z)" aria-keyshortcuts="Meta+Z Control+Z"><svg class="icon"><use href="#i-undo"/></svg>Undo<kbd aria-hidden="true">⌘Z</kbd></button><button id="redo" title="Redo (⇧⌘Z / Ctrl+Shift+Z)" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z"><svg class="icon"><use href="#i-redo"/></svg>Redo<kbd aria-hidden="true">⇧⌘Z</kbd></button></div>
+  <button id="delete" title="Delete selected cell (Delete / Fn+Backspace on Mac)" aria-keyshortcuts="Delete" class="danger wide"><svg class="icon"><use href="#i-delete"/></svg>Delete selected cell<kbd aria-hidden="true">Del</kbd></button>
+  <p class="muted shortcut-help">1–8 choose tools · 9 new cell · Enter finish · Esc cancel. Letter shortcuts still work. Shortcuts pause while typing in fields.</p>
+  <p id="hint" class="muted">Select a cell by clicking its outline or interior.</p>
+ </section>
+ <section class="review-panel" aria-label="Review and correction log">
+  <h2 id="channel-title">NK masks</h2><p id="selected">No cell selected</p><p id="difference-count" class="muted"></p>
+  <div class="review-buttons"><button id="cell-correct">Cell correct</button><button id="cell-incorrect">Cell incorrect</button><button id="cell-uncertain">Uncertain</button></div>
+  <label>Frame/channel review<select id="status"><option value="unreviewed">Not reviewed</option><option value="correct">Looks correct</option><option value="needs_correction">Needs correction</option><option value="corrected">Corrected</option></select></label>
+  <label>Notes<textarea id="notes" rows="3" placeholder="Missed cells, uncertain boundaries…"></textarea></label>
+  <button id="reset">Reset this channel to original</button><button id="discard">Discard unsaved changes</button><button id="history">Show correction log</button><div id="history-list"></div>
+  <p class="muted">Saved actions, including undo/redo, are recorded against the original Cellpose masks.</p>
+  <div class="log-links"><a id="log-csv" href="/api/correction-log?format=csv" download>Download all changes · CSV</a><a id="log-json" href="/api/correction-log?download=1" download>Download all changes · JSON</a></div>
+  <hr><button id="export">Export corrected masks</button><p class="muted">Exports saved edits plus untouched predictions for all available frames and all three channels.</p><div id="export-result"></div>
+  <details><summary>How to edit</summary><p><b>Paint:</b> with no selection, drag to create a new mask; with a selection, extend that cell. Click New cell for another cell. Neighbouring masks are preserved. <b>Erase:</b> select a cell first.</p><p><b>Contours:</b> click around a cell, then press Enter or Finish.</p><p><b>Split:</b> select a cell and draw a cut all the way across it.</p><p><b>Merge:</b> click two or more cells, then Finish.</p><p><b>Undo / redo:</b> Cmd/Ctrl+Z and Cmd/Ctrl+Shift+Z. Escape cancels unfinished drawing.</p><p><b>Zoom / pan:</b> scroll or pinch over the image; hold Space and drag, or choose Move image. +/− zoom, and 0 fits the image.</p><p>Edits affect only the current frame/channel. Cell numbers are frame labels, not tracking identities.</p></details>
+ </section>
+</aside>
+</main>
+<script src="/editor.js"></script><script src="/cache.js"></script><script src="/display.js"></script><script src="/app.js"></script>
+</body></html>

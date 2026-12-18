@@ -1,0 +1,20 @@
+{
+  "scheduler": "slurm",
+  "python": "hpc/.venv/bin/python",
+  "queue": null,
+  "partition": "small",
+  "account": null,
+  "gpu_type": null,
+  "cpus": 4,
+  "memory_gb": 8,
+  "walltime_minutes": 120,
+  "max_concurrent": 12,
+  "max_attempts": 3,
+  "tuning": {
+    "headroom": 1.5,
+    "min_memory_gb": 8,
+    "max_memory_gb": 64,
+    "min_minutes": 15,
+    "max_minutes": 240
+  }
+}

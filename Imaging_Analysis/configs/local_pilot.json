@@ -1,0 +1,33 @@
+{
+  "run_name": "local_pilot_002",
+  "status": "exploratory_not_approved_for_production",
+  "channel_biology_confirmed": true,
+  "mixing_matrix_calibration_confirmed": false,
+  "mixing_matrix_basis": "User-supplied BigBull matrix, previously used successfully; NK calcein red-orange, tumour calcein green AM, death reporter TO-PRO-3. No independent calibration measurements supplied.",
+  "input_channel_names": ["Camera Cy3", "Camera GFP", "Camera Cy5"],
+  "output_channel_labels": ["NK", "tumour", "death_reporter"],
+  "mixing_matrix": [[0.566, 0.035, 0.210], [0.000, 0.697, 0.001], [0.091, 0.000, 0.464]],
+  "normalization": {"low_percentiles": [1, 0, 0.1], "high_percentiles": [99.9, 99.9, 99.9]},
+  "samples": [
+    "CC/Donor_0/04_CC1.nd2",
+    "NT/Donor_1/01_NoTreatment1.nd2",
+    "Rtx/Donor_2/07_RTX1.nd2",
+    "CC/Donor_3/04_CC1.nd2"
+  ],
+  "frame_fractions": [0, 0.5, 1],
+  "preprocessing": [
+    {"name": "notebook", "background_percentile": null},
+    {"name": "background_p1", "background_percentile": 1}
+  ],
+  "cellpose": {
+    "weights": "models/cpsam_v2",
+    "device": "mps",
+    "cpu_threads": 4,
+    "batch_size": 2,
+    "flow_threshold": 0.4,
+    "cellprob_thresholds": [0.0, -1.0],
+    "min_size": 15,
+    "segment_channels": [0, 1, 2],
+    "normalize": false
+  }
+}

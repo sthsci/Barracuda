@@ -1,0 +1,6 @@
+{
+  "run": ".cache/frame_norm_pilot_002",
+  "segmentation_config": "configs/segmentation_gpu.json",
+  "gpu": "GPU-d770df19-bc91-4f6b-174d-e7a92ab383d2",
+  "progress_interval_seconds": 5
+}
