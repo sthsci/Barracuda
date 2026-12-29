@@ -2,7 +2,7 @@
 
 **Bayesian Analysis Resolving Randomness and Alternative Causes Underlying Differential Activity**
 
-Research code supporting the manuscript *A Bayesian framework reveals heterogeneous and stochastic decision-making in NK cell cytotoxicity*. BARRACUDA uses single-cell contact and kill histories to ask whether variation in natural killer (NK) cell behaviour arises from stochastic events, stable cell-to-cell differences, donor effects, interaction history, or a combination of these mechanisms.
+Research code for the preprint [*A Bayesian framework reveals heterogeneous and stochastic decision-making in NK cell cytotoxicity*](https://doi.org/10.64898/2026.09.16.752048). BARRACUDA uses single-cell contact and kill histories to ask whether variation in natural killer (NK) cell behaviour arises from stochastic events, stable cell-to-cell differences, donor effects, interaction history, or a combination of these mechanisms.
 
 ## Framework
 
@@ -167,4 +167,4 @@ Derived analysis tables are included where appropriate. Raw time-lapse microscop
 
 ## Status and licence
 
-This is research software accompanying a manuscript in preparation. Interfaces and model implementations may continue to evolve. Released code is provided under the [MIT License](LICENSE).
+Cite the [bioRxiv preprint](https://doi.org/10.64898/2026.09.16.752048) and report the software version you ran. The [Zenodo record](https://doi.org/10.5281/zenodo.22085204) covers research release 0.1.0. Released code is provided under the [MIT License](LICENSE).
