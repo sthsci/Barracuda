@@ -1,85 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="408" viewBox="0 0 880 408" role="img" aria-labelledby="title desc">
-  <title id="title">Identical kill counts can conceal different contact histories</title>
-  <desc id="desc">In this illustrative example each natural killer cell makes four contacts and kills two targets. Cell A kills on the first two contacts. Cell B kills on the last two. Count models estimate variation in event rates. Trajectory models test whether earlier outcomes predict later ones. Bayes factors compare models within each analysis.</desc>
-  <defs>
-    <g id="nk">
-      <path d="M-21,-7 Q-23,-17 -12,-20 Q-5,-25 4,-22 Q15,-22 18,-13 Q25,-6 22,3 Q22,13 14,17 Q7,24 -2,22 Q-13,23 -18,15 Q-25,8 -21,-7Z" fill="#bce8fa" stroke="#2276a7" stroke-width="1.8"/>
-      <path d="M-14,-3 C-12,-13 -4,-15 3,-11 C12,-6 1,-4 3,2 C5,7 10,7 3,12 C-6,17 -18,8 -14,-3Z" fill="#4597c9" stroke="#2879ab" stroke-width="1.25"/>
-      <g fill="#12628d">
-        <circle cx="10" cy="-9" r="2.1"/><circle cx="15" cy="-4" r="2.5"/><circle cx="8" cy="-2" r="1.7"/>
-        <circle cx="11" cy="4" r="2.4"/><circle cx="15" cy="8" r="1.6"/><circle cx="10" cy="12" r="1.5"/>
-      </g>
-    </g>
-    <g id="lethal">
-      <circle r="17.5" fill="#ffc7ad" stroke="#b24e2c" stroke-width="1.7"/>
-      <path d="M-5.3,-5.3 5.3,5.3 M-5.3,5.3 5.3,-5.3" stroke="#88361e" stroke-width="3.2" stroke-linecap="round"/>
-    </g>
-    <g id="nonlethal">
-      <circle r="17.5" fill="#ffdf93" stroke="#a87013" stroke-width="1.7"/>
-      <path d="M-6,0 H6" stroke="#81520b" stroke-width="3.2" stroke-linecap="round"/>
-    </g>
-    <g id="arrow" fill="none" stroke="#70879a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M0,0 H38 M32,-5 38,0 32,5"/>
-    </g>
-    <g id="timeline">
-      <use xlink:href="#arrow" x="210"/><use xlink:href="#arrow" x="302"/><use xlink:href="#arrow" x="394"/>
-    </g>
-  </defs>
-  <rect width="880" height="408" rx="14" fill="#fff"/>
-  <g font-family="Arial, Helvetica, sans-serif" fill="#173853" font-size="17">
-    <text x="28" y="40" font-size="25" font-weight="700">Same kill count, different histories</text>
-    <g font-size="15.5" fill="#365065">
-      <use xlink:href="#lethal" transform="translate(550 32) scale(.6)"/>
-      <text x="568" y="37.5">Lethal (1)</text>
-      <use xlink:href="#nonlethal" transform="translate(691 32) scale(.6)"/>
-      <text x="709" y="37.5">Non-lethal (0)</text>
-    </g>
-    <path d="M28,62 H852" stroke="#cfdae2"/>
-    <path d="M535,78 V227 M672,78 V227" stroke="#d5e1e9"/>
-    <g text-anchor="middle">
-      <g font-size="15" fill="#496277" font-weight="600">
-        <text x="182" y="94">Contact 1</text>
-        <text x="274" y="94">Contact 2</text>
-        <text x="366" y="94">Contact 3</text>
-        <text x="458" y="94">Contact 4</text>
-        <text x="603" y="94">Kill count</text>
-        <text x="761" y="94">Contact history</text>
-      </g>
-      <use xlink:href="#nk" x="53" y="137"/>
-      <use xlink:href="#nk" x="53" y="202"/>
-      <g font-size="18" font-weight="700">
-        <text x="104" y="143">NK A</text>
-        <text x="104" y="208">NK B</text>
-      </g>
-      <use xlink:href="#timeline" y="137"/>
-      <use xlink:href="#lethal" x="182" y="137"/>
-      <use xlink:href="#lethal" x="274" y="137"/>
-      <use xlink:href="#nonlethal" x="366" y="137"/>
-      <use xlink:href="#nonlethal" x="458" y="137"/>
-      <use xlink:href="#timeline" y="202"/>
-      <use xlink:href="#nonlethal" x="182" y="202"/>
-      <use xlink:href="#nonlethal" x="274" y="202"/>
-      <use xlink:href="#lethal" x="366" y="202"/>
-      <use xlink:href="#lethal" x="458" y="202"/>
-      <g fill="#135779" font-size="25" font-weight="700">
-        <text x="603" y="145">2</text>
-        <text x="603" y="210">2</text>
-      </g>
-      <g font-size="23" font-weight="700" fill="#173853">
-        <text x="761" y="145">1 · 1 · 0 · 0</text>
-        <text x="761" y="210">0 · 0 · 1 · 1</text>
-      </g>
-    </g>
-    <rect y="248" width="880" height="112" fill="#f0f6fa"/>
-    <path d="M440 266 V342" stroke="#c0d3e1"/>
-    <g fill="#115c87" font-size="20" font-weight="700">
-      <text x="28" y="282">Event-count models</text>
-      <text x="466" y="282">Trajectory models</text>
-    </g>
-    <text x="28" y="311">How much do contact or killing rates vary</text>
-    <text x="28" y="334">across cells and donors?</text>
-    <text x="466" y="311">Do earlier contact outcomes predict whether</text>
-    <text x="466" y="334">the next contact is lethal?</text>
-    <text x="440" y="390" text-anchor="middle" fill="#35526b" font-size="16">Bayes factors compare the evidence for competing models within each analysis.</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="632" viewBox="0 0 900 632" role="img" aria-labelledby="title desc">
+<title id="title">What can single NK cells tell us about killing?</title>
+<desc id="desc">Two populations average one kill per NK cell. Under a common Poisson rate with one expected kill, 18.4% of cells kill twice and 8.0% kill three or more times. For the next contact, compare histories with two lethal or two non-lethal outcomes at a common baseline.</desc>
+<defs>
+<g id="nk">
+<path fill="#7FC9F5" stroke="#535353" stroke-width="3.5" stroke-linejoin="round" d="M14.85 0.00L14.61 0.90L14.63 1.82L14.56 2.74L13.59 3.44L13.91 4.46L13.95 5.45L12.96 6.02L12.68 6.89L11.85 7.45L11.14 8.03L11.32 9.30L10.46 9.77L9.53 10.12L9.08 10.98L8.12 11.23L7.64 12.16L7.06 13.06L5.82 12.68L4.99 13.07L4.15 13.49L3.18 13.43L2.38 14.24L1.39 13.95L0.44 13.28L-0.46 13.89L-1.38 13.80L-2.32 13.82L-3.33 14.09L-4.03 13.09L-4.93 12.93L-6.07 13.24L-6.77 12.52L-7.72 12.29L-8.37 11.58L-8.64 10.46L-9.82 10.43L-10.57 9.88L-10.84 8.91L-11.65 8.39L-11.72 7.36L-12.30 6.68L-13.59 6.32L-13.54 5.29L-13.76 4.41L-14.20 3.59L-13.94 2.62L-14.78 1.84L-15.04 0.93L-14.15 0.00L-14.33 -0.89L-14.13 -1.76L-13.90 -2.61L-14.46 -3.66L-13.62 -4.36L-12.93 -5.05L-13.17 -6.12L-12.59 -6.84L-12.45 -7.82L-12.10 -8.71L-10.76 -8.84L-10.38 -9.70L-9.97 -10.59L-9.00 -10.90L-8.47 -11.72L-7.40 -11.77L-6.35 -11.75L-5.92 -12.91L-5.03 -13.19L-4.10 -13.34L-3.28 -13.85L-2.24 -13.39L-1.39 -13.91L-0.49 -14.69L0.47 -14.08L1.41 -14.06L2.31 -13.81L3.12 -13.19L4.23 -13.74L5.08 -13.33L5.67 -12.35L6.64 -12.29L7.31 -11.64L8.22 -11.37L9.44 -11.42L9.68 -10.28L10.26 -9.59L11.24 -9.23L11.59 -8.35L12.58 -7.90L12.97 -7.05L12.54 -5.83L13.34 -5.21L13.76 -4.41L13.85 -3.50L14.52 -2.73L13.98 -1.74L13.90 -0.86Z"/>
+ <g transform="translate(-274.66 -62.46)">
+<path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111" stroke-opacity="1" stroke-miterlimit="10" d="M 265.196163 224.871549 L 272.286183 224.922388 " transform="matrix(0.998873, 0, 0, -0.998873, 0.0557746, 283.360361)"/>
+<path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111" stroke-opacity="1" stroke-miterlimit="10" d="M 278.249934 224.871549 L 285.339954 224.922388 " transform="matrix(0.998873, 0, 0, -0.998873, 0.0557746, 283.360361)"/>
+<path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111" stroke-opacity="1" stroke-miterlimit="10" d="M 302.370862 224.370985 L 283.537141 197.626007 " transform="matrix(0.998873, 0, 0, -0.998873, 0.0557746, 283.360361)"/>
+<path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111" stroke-opacity="1" stroke-miterlimit="10" d="M 286.110353 210.488155 L 287.842774 207.95405 " transform="matrix(0.998873, 0, 0, -0.998873, 0.0557746, 283.360361)"/>
+<path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111" stroke-opacity="1" stroke-miterlimit="10" d="M 288.018754 207.754607 C 288.726582 208.302098 289.841119 208.055727 290.50202 207.203204 C 291.162921 206.350681 291.123815 205.21268 290.412075 204.661277 C 289.704246 204.113785 288.59362 204.356246 287.932719 205.21268 C 287.271818 206.065203 287.310925 207.203204 288.018754 207.754607 Z M 288.018754 207.754607 " transform="matrix(0.998873, 0, 0, -0.998873, 0.0557746, 283.360361)"/>
+<path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111" stroke-opacity="1" stroke-miterlimit="10" d="M 302.511646 224.273219 L 304.717256 221.848612 L 307.313932 218.074829 L 308.006118 214.860269 L 308.225115 212.728961 L 308.07651 211.454087 L 298.088694 218.305557 Z M 302.511646 224.273219 " transform="matrix(0.998873, 0, 0, -0.998873, 0.0557746, 283.360361)"/>
+</g>
+<path d="M-7 -3q2.5 3.6 5 0M6 -3q2.5 3.6 5 0" stroke-width=".6" stroke="#111" fill="#111"/>
+</g>
+<g id="lethal">
+<path fill="#FFBCA4" stroke="#535353" stroke-width="3.5" stroke-linejoin="round" d="M14.85 0.00L14.61 0.90L14.63 1.82L14.56 2.74L13.59 3.44L13.91 4.46L13.95 5.45L12.96 6.02L12.68 6.89L11.85 7.45L11.14 8.03L11.32 9.30L10.46 9.77L9.53 10.12L9.08 10.98L8.12 11.23L7.64 12.16L7.06 13.06L5.82 12.68L4.99 13.07L4.15 13.49L3.18 13.43L2.38 14.24L1.39 13.95L0.44 13.28L-0.46 13.89L-1.38 13.80L-2.32 13.82L-3.33 14.09L-4.03 13.09L-4.93 12.93L-6.07 13.24L-6.77 12.52L-7.72 12.29L-8.37 11.58L-8.64 10.46L-9.82 10.43L-10.57 9.88L-10.84 8.91L-11.65 8.39L-11.72 7.36L-12.30 6.68L-13.59 6.32L-13.54 5.29L-13.76 4.41L-14.20 3.59L-13.94 2.62L-14.78 1.84L-15.04 0.93L-14.15 0.00L-14.33 -0.89L-14.13 -1.76L-13.90 -2.61L-14.46 -3.66L-13.62 -4.36L-12.93 -5.05L-13.17 -6.12L-12.59 -6.84L-12.45 -7.82L-12.10 -8.71L-10.76 -8.84L-10.38 -9.70L-9.97 -10.59L-9.00 -10.90L-8.47 -11.72L-7.40 -11.77L-6.35 -11.75L-5.92 -12.91L-5.03 -13.19L-4.10 -13.34L-3.28 -13.85L-2.24 -13.39L-1.39 -13.91L-0.49 -14.69L0.47 -14.08L1.41 -14.06L2.31 -13.81L3.12 -13.19L4.23 -13.74L5.08 -13.33L5.67 -12.35L6.64 -12.29L7.31 -11.64L8.22 -11.37L9.44 -11.42L9.68 -10.28L10.26 -9.59L11.24 -9.23L11.59 -8.35L12.58 -7.90L12.97 -7.05L12.54 -5.83L13.34 -5.21L13.76 -4.41L13.85 -3.50L14.52 -2.73L13.98 -1.74L13.90 -0.86Z"/>
+ <g transform="translate(-340.71 -90.07)">
+<path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111" stroke-opacity="1" stroke-miterlimit="10" d="M 333.527062 196.953374 L 338.055602 192.424834 " transform="matrix(0.998873, 0, 0, -0.998873, 0.0557746, 283.360361)"/>
+<path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111" stroke-opacity="1" stroke-miterlimit="10" d="M 333.296333 192.577349 L 337.824873 197.105889 " transform="matrix(0.998873, 0, 0, -0.998873, 0.0557746, 283.360361)"/>
+<path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111" stroke-opacity="1" stroke-miterlimit="10" d="M 344.582487 196.953374 L 349.111027 192.424834 " transform="matrix(0.998873, 0, 0, -0.998873, 0.0557746, 283.360361)"/>
+<path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111" stroke-opacity="1" stroke-miterlimit="10" d="M 344.351759 192.577349 L 348.880299 197.105889 " transform="matrix(0.998873, 0, 0, -0.998873, 0.0557746, 283.360361)"/>
+</g>
+</g>
+<g id="nonlethal">
+<path fill="#F6B74C" stroke="#535353" stroke-width="3.5" stroke-linejoin="round" d="M14.85 0.00L14.61 0.90L14.63 1.82L14.56 2.74L13.59 3.44L13.91 4.46L13.95 5.45L12.96 6.02L12.68 6.89L11.85 7.45L11.14 8.03L11.32 9.30L10.46 9.77L9.53 10.12L9.08 10.98L8.12 11.23L7.64 12.16L7.06 13.06L5.82 12.68L4.99 13.07L4.15 13.49L3.18 13.43L2.38 14.24L1.39 13.95L0.44 13.28L-0.46 13.89L-1.38 13.80L-2.32 13.82L-3.33 14.09L-4.03 13.09L-4.93 12.93L-6.07 13.24L-6.77 12.52L-7.72 12.29L-8.37 11.58L-8.64 10.46L-9.82 10.43L-10.57 9.88L-10.84 8.91L-11.65 8.39L-11.72 7.36L-12.30 6.68L-13.59 6.32L-13.54 5.29L-13.76 4.41L-14.20 3.59L-13.94 2.62L-14.78 1.84L-15.04 0.93L-14.15 0.00L-14.33 -0.89L-14.13 -1.76L-13.90 -2.61L-14.46 -3.66L-13.62 -4.36L-12.93 -5.05L-13.17 -6.12L-12.59 -6.84L-12.45 -7.82L-12.10 -8.71L-10.76 -8.84L-10.38 -9.70L-9.97 -10.59L-9.00 -10.90L-8.47 -11.72L-7.40 -11.77L-6.35 -11.75L-5.92 -12.91L-5.03 -13.19L-4.10 -13.34L-3.28 -13.85L-2.24 -13.39L-1.39 -13.91L-0.49 -14.69L0.47 -14.08L1.41 -14.06L2.31 -13.81L3.12 -13.19L4.23 -13.74L5.08 -13.33L5.67 -12.35L6.64 -12.29L7.31 -11.64L8.22 -11.37L9.44 -11.42L9.68 -10.28L10.26 -9.59L11.24 -9.23L11.59 -8.35L12.58 -7.90L12.97 -7.05L12.54 -5.83L13.34 -5.21L13.76 -4.41L13.85 -3.50L14.52 -2.73L13.98 -1.74L13.90 -0.86Z"/>
+ <g transform="translate(-402.13 -68.02)">
+<path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111" stroke-opacity="1" stroke-miterlimit="10" d="M 394.556765 219.064225 L 400.774709 219.064225 " transform="matrix(0.998873, 0, 0, -0.998873, 0.0557746, 283.360361)"/>
+<path fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111" stroke-opacity="1" stroke-miterlimit="10" d="M 405.381462 219.064225 L 411.599406 219.064225 " transform="matrix(0.998873, 0, 0, -0.998873, 0.0557746, 283.360361)"/>
+</g>
+</g>
+</defs>
+<rect x="0" y="0" width="900" height="632" rx="0" fill="white" stroke="none" stroke-width="1" opacity="1"/>
+<text x="20" y="51" font-family="Iowan Old Style, Baskerville, Georgia, Times New Roman, serif" font-size="30" font-weight="500" text-anchor="start" fill="#00548F" >a</text>
+<text x="59" y="51" font-family="Iowan Old Style, Baskerville, Georgia, Times New Roman, serif" font-size="24" font-weight="700" text-anchor="start" fill="#17272C" >What does the mean hide?</text>
+<text x="60" y="86" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#526169" >Both groups average one kill per NK cell.</text>
+<text x="60" y="110" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#526169" >Every cell in group A kills once. In group B,</text>
+<text x="60" y="134" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#526169" >two cells account for all five kills.</text>
+<text x="638" y="28" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#526169" >Kills per NK cell</text>
+<text x="841" y="28" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#526169" >Mean</text>
+<path d="M795 13L795 174" fill="none" stroke="#D2CEC4" stroke-width="1" />
+<text x="471" y="74" font-family="Iowan Old Style, Baskerville, Georgia, Times New Roman, serif" font-size="23" font-weight="600" text-anchor="middle" fill="#003E6B" >A</text>
+<use xlink:href="#nk" transform="translate(515 60) scale(0.91)"/>
+<text x="516" y="98" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#17272C" >1</text>
+<use xlink:href="#nk" transform="translate(574 60) scale(0.91)"/>
+<text x="575" y="98" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#17272C" >1</text>
+<use xlink:href="#nk" transform="translate(633 60) scale(0.91)"/>
+<text x="634" y="98" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#17272C" >1</text>
+<use xlink:href="#nk" transform="translate(692 60) scale(0.91)"/>
+<text x="693" y="98" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#17272C" >1</text>
+<use xlink:href="#nk" transform="translate(751 60) scale(0.91)"/>
+<text x="752" y="98" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#17272C" >1</text>
+<text x="841" y="75" font-family="Iowan Old Style, Baskerville, Georgia, Times New Roman, serif" font-size="28" font-weight="700" text-anchor="middle" fill="#00548F" >1</text>
+<text x="471" y="149" font-family="Iowan Old Style, Baskerville, Georgia, Times New Roman, serif" font-size="23" font-weight="600" text-anchor="middle" fill="#003E6B" >B</text>
+<use xlink:href="#nk" transform="translate(515 135) scale(0.91)"/>
+<text x="516" y="173" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#17272C" >0</text>
+<use xlink:href="#nk" transform="translate(574 135) scale(0.91)"/>
+<text x="575" y="173" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#17272C" >0</text>
+<use xlink:href="#nk" transform="translate(633 135) scale(0.91)"/>
+<text x="634" y="173" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#17272C" >0</text>
+<use xlink:href="#nk" transform="translate(692 135) scale(0.91)"/>
+<text x="693" y="173" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#17272C" >2</text>
+<use xlink:href="#nk" transform="translate(751 135) scale(0.91)"/>
+<text x="752" y="173" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="600" text-anchor="middle" fill="#17272C" >3</text>
+<text x="841" y="150" font-family="Iowan Old Style, Baskerville, Georgia, Times New Roman, serif" font-size="28" font-weight="700" text-anchor="middle" fill="#00548F" >1</text>
+<path d="M20 190L880 190" fill="none" stroke="#D2CEC4" stroke-width="1.25" />
+<text x="20" y="238" font-family="Iowan Old Style, Baskerville, Georgia, Times New Roman, serif" font-size="30" font-weight="500" text-anchor="start" fill="#00548F" >b</text>
+<text x="59" y="238" font-family="Iowan Old Style, Baskerville, Georgia, Times New Roman, serif" font-size="24" font-weight="700" text-anchor="start" fill="#17272C" >Do killing rates differ?</text>
+<text x="60" y="273" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#526169" >Even if every NK cell has the same rate,</text>
+<text x="60" y="297" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#526169" >some will kill twice or more by chance.</text>
+<text x="60" y="321" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#526169" >Is there evidence for a distinct group</text>
+<text x="60" y="345" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#526169" >of serial killers?</text>
+<text x="668" y="221" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#526169" >Shared Poisson rate, one expected kill per cell</text>
+<path d="M494 349L858 349" fill="none" stroke="#E8ECF0" stroke-width="1" />
+<path d="M494 311L858 311" fill="none" stroke="#E8ECF0" stroke-width="1" />
+<path d="M494 273L858 273" fill="none" stroke="#E8ECF0" stroke-width="1" />
+<rect x="513" y="261.81257244236815" width="58" height="87.18742755763184" rx="0" fill="#8EC7E8" stroke="#003E6B" stroke-width="1.15" opacity="1"/>
+<text x="542" y="252.81257244236815" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#003E6B" >36.8%</text>
+<text x="542" y="370" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17272C" >0</text>
+<rect x="602" y="261.81257244236815" width="58" height="87.18742755763184" rx="0" fill="#8EC7E8" stroke="#003E6B" stroke-width="1.15" opacity="1"/>
+<text x="631" y="252.81257244236815" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#003E6B" >36.8%</text>
+<text x="631" y="370" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17272C" >1</text>
+<rect x="691" y="305.4062862211841" width="58" height="43.59371377881592" rx="0" fill="#8EC7E8" stroke="#003E6B" stroke-width="1.15" opacity="1"/>
+<text x="720" y="296.4062862211841" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#003E6B" >18.4%</text>
+<text x="720" y="370" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17272C" >2</text>
+<rect x="780" y="329.96856889407957" width="58" height="19.03143110592042" rx="0" fill="#8EC7E8" stroke="#003E6B" stroke-width="1.15" opacity="1"/>
+<text x="809" y="320.96856889407957" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" text-anchor="middle" fill="#003E6B" >8.0%</text>
+<text x="809" y="370" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17272C" >3+</text>
+<path d="M494 349L858 349" fill="none" stroke="#87929D" stroke-width="1.2" />
+<text x="673" y="392" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#526169" >Kills per NK cell</text>
+<path d="M20 409L880 409" fill="none" stroke="#D2CEC4" stroke-width="1.25" />
+<text x="20" y="464" font-family="Iowan Old Style, Baskerville, Georgia, Times New Roman, serif" font-size="30" font-weight="500" text-anchor="start" fill="#00548F" >c</text>
+<text x="59" y="464" font-family="Iowan Old Style, Baskerville, Georgia, Times New Roman, serif" font-size="24" font-weight="700" text-anchor="start" fill="#17272C" >Does contact history matter?</text>
+<text x="60" y="499" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#526169" >Two NK cells start with the same chance</text>
+<text x="60" y="523" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#526169" >of killing. Given the outcomes of their</text>
+<text x="60" y="547" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#526169" >first two contacts, how likely is each</text>
+<text x="60" y="571" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#526169" >to kill on its third contact?</text>
+<text x="500" y="447" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#526169" >NK cell</text>
+<text x="610" y="447" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#526169" >Contact 1</text>
+<text x="701" y="447" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#526169" >Contact 2</text>
+<text x="821" y="447" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="500" text-anchor="middle" fill="#526169" >Next contact</text>
+<use xlink:href="#nk" transform="translate(493 489) scale(1.27)"/>
+<path d="M545 489h31m-7 -5l7 5 -7 5" stroke="#505457" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+<use xlink:href="#lethal" transform="translate(610 489) scale(1.23)"/>
+<path d="M642 489h27m-7 -5l7 5 -7 5" stroke="#505457" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+<use xlink:href="#lethal" transform="translate(701 489) scale(1.23)"/>
+<path d="M736 489h49m-7 -5l7 5 -7 5" stroke="#505457" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+<circle cx="821" cy="489" r="20" fill="#F5FAFF" stroke="#00548F" stroke-width="1.7"/>
+<text x="821" y="498" font-family="Iowan Old Style, Baskerville, Georgia, Times New Roman, serif" font-size="26" font-weight="700" text-anchor="middle" fill="#00548F" >?</text>
+<use xlink:href="#nk" transform="translate(493 554) scale(1.27)"/>
+<path d="M545 554h31m-7 -5l7 5 -7 5" stroke="#505457" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+<use xlink:href="#nonlethal" transform="translate(610 554) scale(1.23)"/>
+<path d="M642 554h27m-7 -5l7 5 -7 5" stroke="#505457" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+<use xlink:href="#nonlethal" transform="translate(701 554) scale(1.23)"/>
+<path d="M736 554h49m-7 -5l7 5 -7 5" stroke="#505457" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>
+<circle cx="821" cy="554" r="20" fill="#F5FAFF" stroke="#00548F" stroke-width="1.7"/>
+<text x="821" y="563" font-family="Iowan Old Style, Baskerville, Georgia, Times New Roman, serif" font-size="26" font-weight="700" text-anchor="middle" fill="#00548F" >?</text>
+<use xlink:href="#lethal" transform="translate(567 605) scale(0.65)"/>
+<text x="585" y="611" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#17272C" >Lethal</text>
+<use xlink:href="#nonlethal" transform="translate(708 605) scale(0.65)"/>
+<text x="726" y="611" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#17272C" >Non-lethal</text>
 </svg>
