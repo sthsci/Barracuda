@@ -18,12 +18,15 @@ SMC marginal likelihood used to calculate Bayes factors.
 
 ## Install
 
+The [PyPI distribution](https://pypi.org/project/cyto-barracuda/) is named
+`cyto-barracuda`. It requires Python 3.12. Use `import barracuda` in Python.
+
 ```bash
-python -m pip install barracuda
+python -m pip install cyto-barracuda
+python -c "import barracuda; print(barracuda.__version__)"
 ```
 
-BARRACUDA is currently tested with Python 3.12. SMC inference can be computationally
-expensive. Start with small particle and chain counts while checking a workflow,
+SMC inference can be computationally expensive. Start with small particle and chain counts while checking a workflow,
 then choose settings appropriate for the scientific analysis.
 
 ## Event count example
@@ -116,8 +119,9 @@ examples.
 
 ## Research status
 
-This is research software accompanying a manuscript in preparation. Version
-`0.1.x` should be treated as an alpha API. Pin an exact version in reproducible
-analyses and record the inference settings and random seed.
+The API is in alpha. The standalone PyPI releases come from the
+[`pypackage` branch](https://github.com/sthsci/Barracuda/tree/pypackage).
+For reproducible analyses, record the installed version or research commit,
+inference settings and random seed.
 
 BARRACUDA is released under the [MIT License](https://github.com/sthsci/Barracuda/blob/main/LICENSE).

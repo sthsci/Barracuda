@@ -57,18 +57,22 @@ reproducibility notes.
 
 ## Python package
 
-The reusable scientific API is packaged as `barracuda`. It covers donor
+The scientific API is available on [PyPI](https://pypi.org/project/cyto-barracuda/)
+as `cyto-barracuda`. In Python, use `import barracuda`. The API covers donor
 ignorant and donor aware event count inference, condition-wise analysis,
 synthetic data generation, ordered trajectory inference, evidence tables,
 posterior draw tables, and reproducible result archives.
 
-Install a released version with:
+Install the released package with Python 3.12.
 
 ```bash
-python -m pip install barracuda
+python -m pip install cyto-barracuda
+python -c "import barracuda; print(barracuda.__version__)"
 ```
 
-For development from this repository:
+The [`pypackage` branch](https://github.com/sthsci/Barracuda/tree/pypackage)
+contains the standalone distribution. To work on the research code in this
+checkout, use a separate environment and install it in editable mode.
 
 ```bash
 python -m pip install -e ".[test,build]"
