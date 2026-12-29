@@ -56,13 +56,23 @@ The model uses cumulative counts. A kill followed by a non-lethal contact gives 
 
 ## Try BARRACUDA
 
-[Open the event-count demo](https://barracuda.clingenland.science/event-counts/donor-ignorant#donor-ignorant-workflow) and choose **Synthetic data**. Generate counts, fit all four models and check whether the model that generated the data has the strongest evidence. You can run the analysis without an account.
+**Can BARRACUDA recover a 20% zero-rate fraction when 24.3% of NK cells record no kills?** The demo simulates 1,000 cells with the zero-inflated Gamma–Poisson model (ZI Gamma). It fits four competing models using only the kill counts and the observation time.
 
-[![Animated walkthrough of a fit to 120 simulated NK cells. Gamma–Poisson has the strongest support. A separate illustration compares the chance of a kill after two lethal or two non-lethal contacts.](docs/assets/barracuda-demo.gif)](docs/assets/barracuda-demo.mp4)
+[![Of 243 simulated NK cells with no kills, 204 had a zero rate and 39 had a positive rate. The zero-inflated Gamma–Poisson model ranked first and all three 95% intervals contained the generating values.](docs/assets/barracuda-demo.gif)](docs/assets/barracuda-demo.mp4)
 
-[Watch the 30-second demo in HD](docs/assets/barracuda-demo.mp4) · [Try the contact history demo](https://barracuda.clingenland.science/trajectory)
+[Watch the 45-second demo in HD](docs/assets/barracuda-demo.mp4) · [Open the event-count demo](https://barracuda.clingenland.science/event-counts/donor-ignorant#donor-ignorant-workflow) · [Explore contact histories](https://barracuda.clingenland.science/trajectory)
 
-The animation uses the [Python example](#quick-start-in-python) for the count analysis and compresses the sampling time. The final scene uses illustrative history effects. Estimating those effects requires the sequence of contact outcomes for each cell.
+The simulator assigned a zero rate to 204 cells. Another 39 had positive rates but killed no targets during the observation period. We know which cells belonged to each group because we simulated them. BARRACUDA estimates the fraction with a zero rate from the counts alone.
+
+<details>
+<summary>Reproduce the animation in the web app</summary>
+
+1. Choose **Synthetic data** and the **Zero inflated heterogeneous Gamma Poisson** model. Set 1,000 cells, an observation time of 1, a mean rate of 4, a rate standard deviation of 2 and a zero-rate fraction of 0.20.
+2. Set the simulation seed to `2026` and select **Generate synthetic data**.
+3. Select all four models and choose **Custom**. Use 960 particles per chain, two chains, one CPU core and inference seed `2026`. Leave the priors at their defaults.
+4. Run inference and compare the posterior intervals with the values you set. The animation compresses the sampling time.
+
+</details>
 
 Prefer a notebook? [Open the count tutorial in Colab](https://colab.research.google.com/github/sthsci/Barracuda/blob/main/notebooks/02_event_count_model_tutorial.ipynb) and set `RUN_INFERENCE = True` to fit the models. The [notebook collection](notebooks/README.md) also covers donor effects and ordered contact histories.
 
@@ -74,31 +84,36 @@ Install [`cyto-barracuda`](https://pypi.org/project/cyto-barracuda/) in a Python
 python3.12 -m pip install cyto-barracuda==0.2.0
 ```
 
-Run this notebook cell to simulate 120 cells with a population mean rate of 4 events per unit time and a between-cell standard deviation of 2. The example fits four models to the same counts.
+Run the example in a notebook or as a Python script. The mean rate and standard deviation refer to the cells with positive rates. Including the zero-rate group gives an expected population mean of 0.8 × 4 = 3.2 kills per cell over one time unit.
 
 ```python
 import barracuda as bc
 
-counts, _ = bc.simulate_event_counts(
-    model_key="dis2p", n_cells=120, obs_time=1.0,
-    mu_lambda=4.0, sigma_lambda=2.0, p_zero=0.0, seed=2026,
-)
-settings = bc.InferenceSettings(draws=1024, chains=1, cores=1, seed=2026)
-fits = bc.run_count_models(counts, observation_time=1.0, settings=settings)
-print(bc.evidence_table(fits)[["model_key", "log_evidence", "is_best"]])
-print(bc.summary_table(fits, hdi_prob=0.95).drop(columns="model").to_string(index=False))
+if __name__ == "__main__":
+    counts, truth = bc.simulate_event_counts(
+        model_key="hetero3", n_cells=1000, obs_time=1.0,
+        mu_lambda=4.0, sigma_lambda=2.0, p_zero=0.2, seed=2026,
+    )
+    settings = bc.InferenceSettings(draws=960, chains=2, cores=1, seed=2026)
+    fits = bc.run_count_models(counts, observation_time=1.0, settings=settings)
+    print(bc.evidence_table(fits)[["model_key", "log_evidence", "is_best"]])
+
+    summary = bc.summary_table(fits, hdi_prob=0.95)
+    recovery = summary.loc[summary["model_key"] == "hetero3"].copy()
+    recovery["ground_truth"] = recovery["parameter"].map(truth)
+    columns = ["parameter", "ground_truth", "mean", "hdi_2.5%", "hdi_97.5%"]
+    print(recovery[columns].to_string(index=False))
 ```
 
-The Gamma–Poisson model (`dis2p`) generated the counts and had the highest `log_evidence` in this run. The two parameters show why it helps to look beyond the mean.
+The zero-inflated Gamma–Poisson model (`hetero3`) had the highest `log_evidence` of the four models. **All three 95% highest density intervals contained their generating values in this run.**
 
-| Gamma–Poisson parameter | Simulated value | Posterior mean | 95% highest density interval |
+| ZI Gamma parameter | Ground truth | Posterior mean | 95% highest density interval |
 | --- | ---: | ---: | ---: |
-| Mean killing rate (`mu_lambda`) | 4 | 4.40 | 3.75–5.03 |
-| Between-cell standard deviation (`sigma_lambda`) | 2 | 2.90 | 2.22–3.69 |
+| Mean of positive rates (`mu_lambda`) | 4.00 | 4.00 | 3.79–4.22 |
+| SD of positive rates (`sigma_lambda`) | 2.00 | 2.13 | 1.87–2.38 |
+| Zero-rate fraction (`p_zero`) | 20.0% | 18.7% | 15.6–22.0% |
 
-The interval for the mean includes the simulated value of 4. In this sample, the model overestimated the spread of killing rates. The entire interval for the standard deviation lies above 2.
-
-This single-chain example is for exploration. Estimates can vary between runs. For reported results, [check stability across chains and particle counts](https://sthsci.github.io/Barracuda/guides/validation/).
+This example uses one simulated dataset. To assess how reliably the model recovers the parameters, repeat the simulation with different seeds and [check stability across chains and particle counts](https://sthsci.github.io/Barracuda/guides/validation/).
 
 ## Choose an analysis
 
