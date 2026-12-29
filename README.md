@@ -18,25 +18,28 @@
 </p>
 
 <p align="center">
-  <a href="https://barracuda.clingenland.science/"><strong>Open the web app</strong></a> ·
-  <a href="https://sthsci.github.io/Barracuda/">Documentation</a> ·
-  <a href="notebooks/README.md">Tutorials</a> ·
-  <a href="https://doi.org/10.64898/2026.09.16.752048">Preprint</a> ·
-  <a href="https://pypi.org/project/cyto-barracuda/">PyPI</a>
+  <a href="#the-paper"><strong>The paper</strong></a> ·
+  <a href="#the-software"><strong>The software</strong></a>
 </p>
 
-**Why do some natural killer (NK) cells kill several targets while others kill none?**
+## The paper
 
-An average of one kill per cell can hide large differences between NK cells. BARRACUDA tests how much of that variation chance can explain and whether earlier contacts predict the outcome of the next encounter.
+[Read the preprint](https://doi.org/10.64898/2026.09.16.752048) · [Reproduce the analyses](#reproduce-the-paper) · [Citation](#citation)
+
+**Why do some natural killer (NK) cells kill several targets while others kill none?** We tracked individual NK cells in time-lapse movies and recorded whether each contact with a target was lethal.
 
 ![Two groups average one kill per NK cell. Their individual counts differ. A shared Poisson rate can also produce repeated kills. Two contact histories illustrate how to compare the chance of a kill on the third contact.](docs/assets/workflow.svg)
 
-Suppose all NK cells share the same killing rate and average one kill each. A Poisson model predicts that **18.4%** will kill twice and **8.0%** will kill three or more times. These counts alone cannot identify distinct populations of double or serial killers.
+**What does the average hide?** Both antibody treatments increased the mean killing rate. One produced a larger increase in the mean, while the other reduced variation between cells ([Fig. 3](figures/figure_3.pdf)).
+
+**Do repeated kills reveal a distinct population?** Even if every cell has the same killing rate, some will kill repeatedly by chance. In our data, the evidence favoured a continuous range of killing rates. The counts alone cannot establish that double or serial killers form distinct populations.
+
+**Does contact history matter?** At the same baseline activity, cells with more previous lethal or non-lethal contacts were less likely to kill at the next encounter ([Fig. 5](figures/figure_5.pdf)).
 
 <details>
-<summary>What can the models tell us about individual cells?</summary>
+<summary>How the models account for chance and contact history</summary>
 
-**Killing rates.** The count models compare a shared rate with a continuous distribution of rates. Either model can include a group with rate zero. Rates can vary because cells encounter targets at different frequencies, so variation alone does not establish an intrinsic difference in killing activity.
+**Killing rates.** With one expected kill per cell, a shared-rate Poisson model predicts that 18.4% of cells kill twice and 8.0% kill three or more times. The count models compare a shared rate with a continuous distribution of rates. Either model can include a group with rate zero. Rates can vary because cells encounter targets at different frequencies, so variation alone does not establish an intrinsic difference in killing activity.
 
 **Contact history.** The trajectory models estimate how earlier lethal and non-lethal contacts predict the next outcome. For cell $i$, let $s_{ij}$ and $f_{ij}$ count those outcomes before contact $j$. The model gives the probability $p_{ij}$ of a kill at contact $j$ as
 
@@ -50,18 +53,60 @@ Only the cumulative counts enter this prediction. A kill followed by a non-letha
 
 </details>
 
-## Try BARRACUDA
+### Reproduce the paper
 
-Of 1,000 simulated NK cells, **243 recorded no kills**. The simulator assigned a zero rate to 204 of them. The other 39 had positive rates but killed no targets during the observation period.
+The [reproduction guide](docs/reproduction.md) lists the scripts, run order and sampling settings.
+
+<details>
+<summary>Find a paper figure and its analysis notebooks</summary>
+
+| Figures | Analysis | Notebooks |
+| --- | --- | --- |
+| [1](figures/figure_1.pdf) | Recover known rates from simulated counts | [Parameter recovery](section_1/notebook/plot_1.ipynb) |
+| [2](figures/figure_2.pdf), [S1](figures/figure_S1.pdf) | Distinguish count models as sample size and generating parameters vary | [Sample size](section_1/notebook/plot_2_bf_vs_samplesize.ipynb) · [Ground truth](section_1/notebook/plot_2_bf_vs_groundtruth.ipynb) |
+| [3](figures/figure_3.pdf), [S2](figures/figure_S2.pdf) | Compare contact and kill counts across conditions | [Pooled counts](section_2/notebooks/analysis_1.ipynb) |
+| [S3](figures/figure_S3.pdf), [S4](figures/figure_S4.pdf), [S5](figures/figure_S5.pdf) | Separate donor and cell variation | [Hierarchical fit](section_2/notebooks/analysis_1_donor.ipynb) · [Summary](section_2/notebooks/ananlysis_1_donor_summary.ipynb) |
+| [4](figures/figure_4.pdf) | Recover history effects from simulated trajectories | [Trajectory validation](section_3/notebooks/plot_1_trajmodel.ipynb) |
+| [5](figures/figure_5.pdf), [S6](figures/figure_S6.pdf) | Test for history dependence in experimental contacts | [Contact histories](section_4/notebooks/analysis_2.ipynb) |
+
+</details>
+
+The [data directory](data/) contains derived tables. For enquiries about the raw movies or the complete dataset, contact [Elephes Sung](mailto:eu23@ic.ac.uk).
+
+### Citation
+
+> Elephes Sung, Cathal Hosty, Khodor S. Hazime, Leanne Peiser, Lara Stepan, Daniel M. Davis and Ruben Perez-Carrasco (2026). [A Bayesian framework reveals heterogeneous and stochastic decision-making in NK cell cytotoxicity](https://doi.org/10.64898/2026.09.16.752048). *bioRxiv*.
+
+Please cite the preprint and report the version you used ([citation details](CITATION.cff)). The [research archive](https://doi.org/10.5281/zenodo.22085204) is release 0.1.0. The Python package has its own version history.
+
+## The software
+
+[Open the web app](https://barracuda.clingenland.science/) · [Documentation](https://sthsci.github.io/Barracuda/) · [Tutorials](notebooks/README.md) · [PyPI](https://pypi.org/project/cyto-barracuda/)
+
+BARRACUDA is an open-source web app and Python package for analysing single-cell cytotoxicity. Use synthetic or approved anonymised data in the public app.
+
+| Your data | Question | Guide |
+| --- | --- | --- |
+| Contacts or kills per cell in a fixed time | Can chance explain the variation in counts? | [Event counts](https://sthsci.github.io/Barracuda/guides/event-counts/) |
+| Counts with donor IDs | How much do rates vary within and between donors? | [Donor effects](https://sthsci.github.io/Barracuda/guides/donor-aware/) |
+| Ordered contact outcomes | Do earlier outcomes help predict whether the next contact is lethal? | [Trajectories](https://sthsci.github.io/Barracuda/guides/trajectories/) |
+
+### Try BARRACUDA
+
+**Do zero kills imply a zero killing rate?**
+
+We simulated 1,000 NK cells using a zero-inflated Gamma–Poisson model. Of the 243 cells (24.3%) that recorded no kills, 204 had a zero rate and 39 had a positive rate.
 
 [![One-minute walkthrough of a zero-inflated Gamma–Poisson fit to 1,000 simulated NK cells.](https://raw.githubusercontent.com/sthsci/Barracuda/ce3a078fd43edbd6524ab0773d397f85693dcd17/docs/assets/barracuda-demo.gif)](docs/assets/barracuda-demo.mp4)
 
 [Watch the demo in HD](docs/assets/barracuda-demo.mp4) · [Open the event-count demo](https://barracuda.clingenland.science/event-counts/donor-ignorant#donor-ignorant-workflow) · [Explore contact histories](https://barracuda.clingenland.science/trajectory)
 
-Using only counts and observation time, BARRACUDA estimated that **18.7%** of cells had a zero rate (95% highest density interval 15.6–22.0%). The input was 20%. The fraction with no observed kills was 24.3%.
+From the counts and observation time, BARRACUDA estimated a zero-rate fraction of **18.7%**. The 95% highest density interval (15.6–22.0%) included the simulated value of 20%.
 
 <details>
 <summary>Repeat the simulation in the web app</summary>
+
+BARRACUDA uses sequential Monte Carlo in PyMC to estimate posterior distributions and marginal likelihoods. [Bayes factors](https://barracuda.clingenland.science/bayesian-101) compare models fitted to the same observations.
 
 1. Choose **Synthetic data** and **Zero inflated heterogeneous Gamma Poisson**. Set 1,000 cells, observation time 1, mean rate 4, rate standard deviation 2 and zero-rate fraction 0.20.
 2. Set the simulation seed to `2026` and select **Generate synthetic data**.
@@ -70,7 +115,7 @@ Using only counts and observation time, BARRACUDA estimated that **18.7%** of ce
 
 </details>
 
-## Quick start in Python
+### Quick start in Python
 
 Install [`cyto-barracuda`](https://pypi.org/project/cyto-barracuda/) with Python 3.12 or [open the tutorial in Colab](https://colab.research.google.com/github/sthsci/Barracuda/blob/main/notebooks/02_event_count_model_tutorial.ipynb) and set `RUN_INFERENCE = True`.
 
@@ -113,45 +158,5 @@ The zero-inflated Gamma–Poisson model (`hetero3`) ranked first by marginal lik
 To assess recovery across datasets, vary the simulation seed and [check stability across chains and particle counts](https://sthsci.github.io/Barracuda/guides/validation/).
 
 </details>
-
-## Choose an analysis
-
-| Your data | Question | Guide |
-| --- | --- | --- |
-| Contacts or kills per cell in a fixed time | Can chance explain the variation in counts? | [Event counts](https://sthsci.github.io/Barracuda/guides/event-counts/) |
-| Counts with donor IDs | How much do rates vary within and between donors? | [Donor effects](https://sthsci.github.io/Barracuda/guides/donor-aware/) |
-| Ordered contact outcomes | Do previous contacts help predict the next kill at a given baseline activity? | [Trajectories](https://sthsci.github.io/Barracuda/guides/trajectories/) |
-
-BARRACUDA uses sequential Monte Carlo in PyMC to estimate posterior distributions and marginal likelihoods. [Bayes factors](https://barracuda.clingenland.science/bayesian-101) compare models fitted to the same observations.
-
-## Reproduce the paper
-
-The [reproduction guide](docs/reproduction.md) lists the scripts, run order and sampling settings.
-
-<details>
-<summary>Find a paper figure and its analysis notebooks</summary>
-
-| Figures | Analysis | Notebooks |
-| --- | --- | --- |
-| [1](figures/figure_1.pdf) | Recover known rates from simulated counts | [Parameter recovery](section_1/notebook/plot_1.ipynb) |
-| [2](figures/figure_2.pdf), [S1](figures/figure_S1.pdf) | Distinguish count models as sample size and generating parameters vary | [Sample size](section_1/notebook/plot_2_bf_vs_samplesize.ipynb) · [Ground truth](section_1/notebook/plot_2_bf_vs_groundtruth.ipynb) |
-| [3](figures/figure_3.pdf), [S2](figures/figure_S2.pdf) | Compare contact and kill counts across conditions | [Pooled counts](section_2/notebooks/analysis_1.ipynb) |
-| [S3](figures/figure_S3.pdf), [S4](figures/figure_S4.pdf), [S5](figures/figure_S5.pdf) | Separate donor and cell variation | [Hierarchical fit](section_2/notebooks/analysis_1_donor.ipynb) · [Summary](section_2/notebooks/ananlysis_1_donor_summary.ipynb) |
-| [4](figures/figure_4.pdf) | Recover history effects from simulated trajectories | [Trajectory validation](section_3/notebooks/plot_1_trajmodel.ipynb) |
-| [5](figures/figure_5.pdf), [S6](figures/figure_S6.pdf) | Test for history dependence in experimental contacts | [Contact histories](section_4/notebooks/analysis_2.ipynb) |
-
-</details>
-
-**Data availability.** The [data directory](data/) contains derived tables. The repository excludes raw microscopy movies and the complete experimental dataset. For access enquiries, contact [Elephes Sung](mailto:eu23@ic.ac.uk). Use only synthetic or approved anonymised data in the public app.
-
-## Citation
-
-Please cite the preprint and report the software version you used.
-
-> Elephes Sung, Cathal Hosty, Khodor S. Hazime, Leanne Peiser, Lara Stepan, Daniel M. Davis and Ruben Perez-Carrasco (2026). [A Bayesian framework reveals heterogeneous and stochastic decision-making in NK cell cytotoxicity](https://doi.org/10.64898/2026.09.16.752048). *bioRxiv*.
-
-[Zenodo](https://doi.org/10.5281/zenodo.22085204) archives research release 0.1.0. The [Python package](https://pypi.org/project/cyto-barracuda/) has a separate version history. See [CITATION.cff](CITATION.cff) for authorship and citation details.
-
-## Development and licence
 
 [Local setup and tests](docs/local-setup.md) · [Python package source](https://github.com/sthsci/Barracuda/tree/pypackage) · [Report an issue](https://github.com/sthsci/Barracuda/issues) · [MIT licence](LICENSE)
