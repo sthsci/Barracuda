@@ -58,9 +58,9 @@ The model uses cumulative counts. A kill followed by a non-lethal contact gives 
 
 **Can BARRACUDA recover a 20% zero-rate fraction when 24.3% of NK cells record no kills?** The demo simulates 1,000 cells with the zero-inflated Gamma–Poisson model (ZI Gamma). It fits four competing models using only the kill counts and the observation time.
 
-[![Of 243 simulated NK cells with no kills, 204 had a zero rate and 39 had a positive rate. The zero-inflated Gamma–Poisson model ranked first and all three 95% intervals contained the generating values.](https://raw.githubusercontent.com/sthsci/Barracuda/21ac0f16c4d4e553c5f461552aca06563c8544e9/docs/assets/barracuda-demo.gif)](docs/assets/barracuda-demo.mp4)
+[![Of 243 simulated NK cells with no kills, 204 had a zero rate and 39 had a positive rate. The zero-inflated Gamma–Poisson model ranked first and all three 95% intervals contained the generating values.](https://raw.githubusercontent.com/sthsci/Barracuda/ce3a078fd43edbd6524ab0773d397f85693dcd17/docs/assets/barracuda-demo.gif)](docs/assets/barracuda-demo.mp4)
 
-[Watch the 45-second demo in HD](docs/assets/barracuda-demo.mp4) · [Open the event-count demo](https://barracuda.clingenland.science/event-counts/donor-ignorant#donor-ignorant-workflow) · [Explore contact histories](https://barracuda.clingenland.science/trajectory)
+[Watch the one-minute demo in HD](docs/assets/barracuda-demo.mp4) · [View the joint posterior](#joint-posterior) · [Open the event-count demo](https://barracuda.clingenland.science/event-counts/donor-ignorant#donor-ignorant-workflow) · [Explore contact histories](https://barracuda.clingenland.science/trajectory)
 
 The simulator assigned a zero rate to 204 cells. Another 39 had positive rates but killed no targets during the observation period. We know which cells belonged to each group because we simulated them. BARRACUDA estimates the fraction with a zero rate from the counts alone.
 
@@ -114,6 +114,16 @@ The zero-inflated Gamma–Poisson model (`hetero3`) had the highest `log_evidenc
 | Zero-rate fraction (`p_zero`) | 20.0% | 18.7% | 15.6–22.0% |
 
 This example uses one simulated dataset. To assess how reliably the model recovers the parameters, repeat the simulation with different seeds and [check stability across chains and particle counts](https://sthsci.github.io/Barracuda/guides/validation/).
+
+### Joint posterior
+
+At **0:39** in the demo, the diagonal shows the posterior for each parameter. The panels below it show which combinations of two parameters the data support. In this fit, a larger zero-rate fraction tends to accompany a higher mean and a smaller standard deviation among the positive rates.
+
+![Joint posterior of the ZI Gamma model. The stars mark the generating values of 4, 2 and 20%. All three pairs fall inside the corresponding 50% contours.](docs/assets/barracuda-joint-posterior.png)
+
+The blue contours enclose 50%, 80% and 95% of each pair’s estimated posterior probability. We used Gaussian kernel density estimates from 1,920 paired draws. The stars mark the ground truth.
+
+[Full-resolution figure](docs/assets/barracuda-joint-posterior.png) · [Vector figure](docs/assets/barracuda-joint-posterior.svg)
 
 ## Choose an analysis
 
