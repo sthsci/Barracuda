@@ -16,7 +16,7 @@ appropriate. Do not make hidden fixes only in a frontend copy.
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[test,build,plot,docs]"
+python -m pip install -e ".[test,build,docs]"
 ```
 
 ## Validate a change
@@ -67,7 +67,10 @@ artifact actions. Before the first deployment, an administrator must set
 2. Update this changelog and stability notes.
 3. Run the complete test, build, wheel-import, and strict-doc checks.
 4. Inspect wheel and sdist contents for private/generated material.
-5. Tag the intended `pypackage` commit and confirm the release workflow checks
-   out that tag.
-6. Publish through the protected `pypi` environment/trusted publisher.
-7. Verify PyPI metadata and the Pages deployment.
+5. Push the tested commit to `pypackage` and wait for the package checks to pass.
+6. Create and push a new tag named `v<version>-cyto-barracuda` at the tip of
+   `pypackage`. Use the exact version from `pyproject.toml`. The workflow checks
+   the commit, distribution name and version before it builds and publishes
+   through the `pypi` environment. A GitHub release alone does not publish to PyPI.
+7. Verify the files on [PyPI](https://pypi.org/project/cyto-barracuda/) and
+   check the Pages deployment.

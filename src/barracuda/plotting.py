@@ -39,7 +39,7 @@ def _matplotlib():
         import matplotlib.pyplot as plt
     except ImportError as exc:  # pragma: no cover - depends on user environment
         raise ImportError(
-            "Matplotlib is a required barracuda dependency; reinstall barracuda"
+            "Matplotlib is required. Reinstall cyto-barracuda to restore its dependencies."
         ) from exc
     return plt
 

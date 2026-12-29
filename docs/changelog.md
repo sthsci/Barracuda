@@ -4,7 +4,7 @@ This project follows semantic versioning where practical during alpha
 development. Alpha releases can still contain intentionally breaking API
 changes; pin exact versions.
 
-## 0.2.0 — unreleased
+## 0.2.0 — 24 August 2026
 
 ### Added
 
