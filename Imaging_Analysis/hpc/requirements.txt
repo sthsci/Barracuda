@@ -1,9 +1,0 @@
-cellpose==4.2.1
-numpy==2.4.3
-scipy==1.17.1
-scikit-image==0.23.2
-matplotlib==3.10.8
-tifffile==2026.3.3
-nd2==0.10.3
-numba==0.64.0
-pillow==12.1.1
