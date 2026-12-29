@@ -58,7 +58,7 @@ The model uses cumulative counts. A kill followed by a non-lethal contact gives 
 
 **Can BARRACUDA recover a 20% zero-rate fraction when 24.3% of NK cells record no kills?** The demo simulates 1,000 cells with the zero-inflated Gamma–Poisson model (ZI Gamma). It fits four competing models using only the kill counts and the observation time.
 
-[![Of 243 simulated NK cells with no kills, 204 had a zero rate and 39 had a positive rate. The zero-inflated Gamma–Poisson model ranked first and all three 95% intervals contained the generating values.](docs/assets/barracuda-demo.gif)](docs/assets/barracuda-demo.mp4)
+[![Of 243 simulated NK cells with no kills, 204 had a zero rate and 39 had a positive rate. The zero-inflated Gamma–Poisson model ranked first and all three 95% intervals contained the generating values.](https://raw.githubusercontent.com/sthsci/Barracuda/21ac0f16c4d4e553c5f461552aca06563c8544e9/docs/assets/barracuda-demo.gif)](docs/assets/barracuda-demo.mp4)
 
 [Watch the 45-second demo in HD](docs/assets/barracuda-demo.mp4) · [Open the event-count demo](https://barracuda.clingenland.science/event-counts/donor-ignorant#donor-ignorant-workflow) · [Explore contact histories](https://barracuda.clingenland.science/trajectory)
 
