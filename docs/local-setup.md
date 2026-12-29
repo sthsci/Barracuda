@@ -44,7 +44,7 @@ Open <http://127.0.0.1:8501/workspace>. A local test setup does not establish ap
 
 Use one row per cell. Upload only synthetic or approved anonymised data. Exclude names, clinical metadata, identifiable donor information and raw microscopy files.
 
-Each upload can contain one to four conditions. Without a `condition` column the app assigns all rows to `Condition 1`. It fits conditions separately with the same model choices and priors. Enter a single observation time that applies to all rows.
+Save each example as a separate UTF-8 CSV file of up to 1 MB. Each file may contain one to four conditions. Give every cell a unique `cell_id` within its condition. If you omit the `condition` column, the app treats all rows as one group. It fits each condition separately with the same model choices and priors. Use a single observation time for all rows.
 
 ### Event counts
 
@@ -53,8 +53,8 @@ cell_id,condition,count
 cell_001,Control,3
 cell_002,Control,0
 cell_003,Control,1
-cell_004,Treatment,2
-cell_005,Treatment,0
+cell_004,Control,2
+cell_005,Control,0
 ```
 
 ### Event counts by donor
@@ -64,9 +64,9 @@ cell_id,donor_id,condition,count
 cell_001,donor_A,Control,3
 cell_002,donor_A,Control,0
 cell_003,donor_A,Control,1
-cell_004,donor_B,Treatment,2
-cell_005,donor_B,Treatment,0
-cell_006,donor_B,Treatment,1
+cell_004,donor_B,Control,2
+cell_005,donor_B,Control,0
+cell_006,donor_B,Control,1
 ```
 
 ### Ordered contact histories
@@ -83,10 +83,12 @@ Each history lists contact outcomes in chronological order. Use `1` for a lethal
 
 ## Public demo limits
 
-The examples above show column formats. Expand them to meet the minimum sample sizes before uploading.
+These small examples let you test the upload. Use larger datasets to estimate biological differences.
 
-- Include 5–1,000 cells per condition.
-- For counts, use a single outcome per file, either contacts or kills. Supply integers from 0 to 100 with at least one positive count per condition.
-- For donor-aware fits, include 2–12 donors with at least three cells per donor in each condition. Larger groups give more information about donor differences.
+| Analysis | Upload requirements |
+| --- | --- |
+| Event counts | Include 5–1,000 cells per condition. Record either contacts or kills in a file. Use integers from 0 to 100 with at least one positive count per condition. |
+| Event counts by donor | Apply the count limits above. Include 2–12 donors per condition with at least three cells per donor in each condition. |
+| Contact histories | Include at most 1,000 cells and 20,000 contacts across the whole file. Each cell can have up to 250 contacts. Each condition needs at least one contact. |
 
 See the [notebook collection](../notebooks/README.md) for analysis examples and the [reproduction guide](reproduction.md) for the paper workflows.

@@ -35,7 +35,7 @@ BARRACUDA uses single-cell observations to estimate how much killing activity va
 
 [![Animation of a fit to 120 simulated cells. The Gamma–Poisson model ranks first and its 95% interval for the mean rate includes the simulated value of 4.](docs/assets/barracuda-demo.gif)](https://barracuda.clingenland.science/event-counts/donor-ignorant#donor-ignorant-workflow)
 
-*This 26-second animation condenses a fit to 120 simulated cells. Inference time depends on the data and sampling settings.*
+*This 26-second animation illustrates a fit to 120 simulated cells. The [Python example](#quick-start-in-python) uses the same data and settings. Inference time depends on the data and sampling settings.*
 
 Prefer a notebook? [Open the count tutorial in Colab](https://colab.research.google.com/github/sthsci/Barracuda/blob/main/notebooks/02_event_count_model_tutorial.ipynb) and set `RUN_INFERENCE = True` to fit the models. The [notebook collection](notebooks/README.md) also covers donor effects and ordered contact histories.
 
@@ -47,7 +47,7 @@ Install [`cyto-barracuda`](https://pypi.org/project/cyto-barracuda/) in a Python
 python3.12 -m pip install cyto-barracuda==0.2.0
 ```
 
-Run this notebook cell to simulate a population with a mean event rate of 4 and a standard deviation of 2, then compare four explanations for the observed counts.
+Run this notebook cell to simulate 120 cells with a population mean rate of 4 events per unit time and a between-cell standard deviation of 2. The example fits four models to the same counts.
 
 ```python
 import barracuda as bc
@@ -59,9 +59,12 @@ counts, _ = bc.simulate_event_counts(
 settings = bc.InferenceSettings(draws=1024, chains=1, cores=1, seed=2026)
 fits = bc.run_count_models(counts, observation_time=1.0, settings=settings)
 print(bc.evidence_table(fits)[["model_key", "log_evidence", "is_best"]])
+print(bc.summary_table(fits, hdi_prob=0.95).drop(columns="model").to_string(index=False))
 ```
 
-Here `dis2p` selects the Gamma–Poisson model. Compare the log marginal likelihoods in the `log_evidence` column. A higher value means stronger support under the specified priors. This single-chain example is for exploration. For reported results, [check stability across chains and particle counts](https://sthsci.github.io/Barracuda/guides/validation/).
+In the demo, the Gamma–Poisson model (`dis2p`) generated the counts and had the highest `log_evidence` under the chosen priors. In the second table, look for `mu_lambda` under `dis2p`. Its posterior mean was **4.40** and its 95% highest density interval was **3.75–5.03**, which includes the simulated population mean of 4.
+
+This single-chain example is for exploration. Estimates can vary between runs. For reported results, [check stability across chains and particle counts](https://sthsci.github.io/Barracuda/guides/validation/).
 
 ## Choose an analysis
 
