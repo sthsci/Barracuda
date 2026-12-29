@@ -6,9 +6,11 @@ It supports event-count and ordered-trajectory simulation, PyMC inference,
 donor-aware hierarchies, marginal-likelihood model comparison, validation,
 cumulative Bayes-factor scans, diagnostics, plotting, and reproducible export.
 
+[Web application](https://barracuda.clingenland.science/) · [Tutorials](https://github.com/sthsci/Barracuda/tree/main/notebooks) · [Preprint](https://doi.org/10.64898/2026.09.16.752048) · [PyPI](https://pypi.org/project/cyto-barracuda/)
+
 !!! warning "Alpha research software"
 
-    Version 0.2 is an alpha API accompanying a manuscript in preparation. Pin
+    Version 0.2 is an alpha API. Pin
     exact versions and retain inputs, priors, settings, seeds, raw posterior
     draws, and evidence-direction metadata for every reported analysis.
 
@@ -46,13 +48,12 @@ quadrature nodes, fitted models, scenarios, and replicates.
 5. **Treat privacy as a data-governance responsibility.** Local execution does
    not make sensitive data suitable for publication or CI logs.
 
-## GitHub Pages activation
+## Cite BARRACUDA
 
-The repository includes an artifact-based Pages workflow. A repository
-administrator must select **Settings → Pages → Build and deployment → Source:
-GitHub Actions** before the first deployment. Pull requests and pushes build the
-site strictly; only pushes to `pypackage` deploy it. Repository visibility and
-organization policy determine who can view the published site.
+Sung E, Hosty C, Hazime KS, Peiser L, Stepan L, Davis DM and Perez-Carrasco R (2026).
+[A Bayesian framework reveals heterogeneous and stochastic decision-making in NK cell cytotoxicity](https://doi.org/10.64898/2026.09.16.752048). *bioRxiv*.
 
-Continue with [Getting started](getting-started.md), or read the canonical
-[package README](https://github.com/sthsci/Barracuda/blob/pypackage/README.md).
+Include the version of `cyto-barracuda` used for your analysis. See the
+[research repository](https://github.com/sthsci/Barracuda#reproduce-the-paper)
+for the figure index and the [Zenodo record](https://doi.org/10.5281/zenodo.22085204)
+for the archived research code (0.1.0).

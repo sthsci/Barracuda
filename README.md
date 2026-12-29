@@ -9,15 +9,11 @@ ordered contact-kill trajectories, scientific validation, Bayes-factor scans,
 diagnostics, plotting, and reproducible result export without requiring the
 BARRACUDA web application.
 
-> **Research-software status:** version 0.2 is an alpha API accompanying a
-> manuscript in preparation. Pin the exact package version and record priors,
-> inference settings, seeds, package versions, and input-data provenance in
-> any reproducible analysis.
+[API documentation](https://sthsci.github.io/Barracuda/) · [Web app](https://barracuda.clingenland.science/) · [Preprint](https://doi.org/10.64898/2026.09.16.752048) · [Analysis notebooks](https://github.com/sthsci/Barracuda/tree/main/notebooks)
 
-The complete documentation, including generated signatures and return types,
-is published at **<https://sthsci.github.io/Barracuda/>** after GitHub Pages is
-enabled for the repository. The source for those pages is in
-[`docs/`](https://github.com/sthsci/Barracuda/tree/pypackage/docs).
+> **Research software.** Version 0.2 is an alpha API. Pin the exact package
+> version and record the input data, priors, inference settings and seeds
+> for each analysis.
 
 ## What is included
 
@@ -575,25 +571,18 @@ python -m twine check dist/*
 python -m mkdocs build --strict
 ```
 
-GitHub Pages deployment is defined in
-[`docs.yml`](https://github.com/sthsci/Barracuda/blob/pypackage/.github/workflows/docs.yml).
-A repository administrator must first
-open **Settings → Pages** and set **Build and deployment → Source** to
-**GitHub Actions**. The workflow builds strictly on pull requests and pushes,
-but deploys only from a push to `pypackage`. Private-repository visibility and
-organization policy determine who can view the resulting site.
-
-The complete research repository remains on `main`; manuscript assets live on
-`paper`, and the standalone web application lives on `webpage`. Package changes
-should be developed against `pypackage` and synchronized deliberately with the
-research implementation to avoid backend drift.
+The [documentation workflow](https://github.com/sthsci/Barracuda/blob/pypackage/.github/workflows/docs.yml)
+publishes the API documentation from `pypackage`. The [main branch](https://github.com/sthsci/Barracuda)
+contains the research analyses and web app. Keep changes to the scientific
+code consistent across both branches.
 
 See [Development](https://sthsci.github.io/Barracuda/development/) and the
 [changelog](https://sthsci.github.io/Barracuda/changelog/).
 
 ## Citation and license
 
-Use [`CITATION.cff`](https://github.com/sthsci/Barracuda/blob/pypackage/CITATION.cff)
-when citing the software and cite the BARRACUDA manuscript for the scientific
-framework. `barracuda` is released under the
+Cite the [BARRACUDA preprint](https://doi.org/10.64898/2026.09.16.752048) for the
+scientific framework and report your installed `cyto-barracuda` version.
+See [CITATION.cff](https://github.com/sthsci/Barracuda/blob/pypackage/CITATION.cff)
+for paper and software credits. The package is released under the
 [MIT License](https://github.com/sthsci/Barracuda/blob/pypackage/LICENSE).
