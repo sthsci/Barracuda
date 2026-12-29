@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="880" height="408" viewBox="0 0 880 408" role="img" aria-labelledby="title desc">
+  <title id="title">Identical kill counts can conceal different contact histories</title>
+  <desc id="desc">In this illustrative example each natural killer cell makes four contacts and kills two targets. Cell A kills on the first two contacts. Cell B kills on the last two. Count models estimate variation in event rates. Trajectory models test whether earlier outcomes predict later ones. Bayes factors compare models within each analysis.</desc>
+  <defs>
+    <g id="nk">
+      <path d="M-21,-7 Q-23,-17 -12,-20 Q-5,-25 4,-22 Q15,-22 18,-13 Q25,-6 22,3 Q22,13 14,17 Q7,24 -2,22 Q-13,23 -18,15 Q-25,8 -21,-7Z" fill="#bce8fa" stroke="#2276a7" stroke-width="1.8"/>
+      <path d="M-14,-3 C-12,-13 -4,-15 3,-11 C12,-6 1,-4 3,2 C5,7 10,7 3,12 C-6,17 -18,8 -14,-3Z" fill="#4597c9" stroke="#2879ab" stroke-width="1.25"/>
+      <g fill="#12628d">
+        <circle cx="10" cy="-9" r="2.1"/><circle cx="15" cy="-4" r="2.5"/><circle cx="8" cy="-2" r="1.7"/>
+        <circle cx="11" cy="4" r="2.4"/><circle cx="15" cy="8" r="1.6"/><circle cx="10" cy="12" r="1.5"/>
+      </g>
+    </g>
+    <g id="lethal">
+      <circle r="17.5" fill="#ffc7ad" stroke="#b24e2c" stroke-width="1.7"/>
+      <path d="M-5.3,-5.3 5.3,5.3 M-5.3,5.3 5.3,-5.3" stroke="#88361e" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <g id="nonlethal">
+      <circle r="17.5" fill="#ffdf93" stroke="#a87013" stroke-width="1.7"/>
+      <path d="M-6,0 H6" stroke="#81520b" stroke-width="3.2" stroke-linecap="round"/>
+    </g>
+    <g id="arrow" fill="none" stroke="#70879a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0,0 H38 M32,-5 38,0 32,5"/>
+    </g>
+    <g id="timeline">
+      <use xlink:href="#arrow" x="210"/><use xlink:href="#arrow" x="302"/><use xlink:href="#arrow" x="394"/>
+    </g>
+  </defs>
+  <rect width="880" height="408" rx="14" fill="#fff"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#173853" font-size="17">
+    <text x="28" y="40" font-size="25" font-weight="700">Same kill count, different histories</text>
+    <g font-size="15.5" fill="#365065">
+      <use xlink:href="#lethal" transform="translate(550 32) scale(.6)"/>
+      <text x="568" y="37.5">Lethal (1)</text>
+      <use xlink:href="#nonlethal" transform="translate(691 32) scale(.6)"/>
+      <text x="709" y="37.5">Non-lethal (0)</text>
+    </g>
+    <path d="M28,62 H852" stroke="#cfdae2"/>
+    <path d="M535,78 V227 M672,78 V227" stroke="#d5e1e9"/>
+    <g text-anchor="middle">
+      <g font-size="15" fill="#496277" font-weight="600">
+        <text x="182" y="94">Contact 1</text>
+        <text x="274" y="94">Contact 2</text>
+        <text x="366" y="94">Contact 3</text>
+        <text x="458" y="94">Contact 4</text>
+        <text x="603" y="94">Kill count</text>
+        <text x="761" y="94">Contact history</text>
+      </g>
+      <use xlink:href="#nk" x="53" y="137"/>
+      <use xlink:href="#nk" x="53" y="202"/>
+      <g font-size="18" font-weight="700">
+        <text x="104" y="143">NK A</text>
+        <text x="104" y="208">NK B</text>
+      </g>
+      <use xlink:href="#timeline" y="137"/>
+      <use xlink:href="#lethal" x="182" y="137"/>
+      <use xlink:href="#lethal" x="274" y="137"/>
+      <use xlink:href="#nonlethal" x="366" y="137"/>
+      <use xlink:href="#nonlethal" x="458" y="137"/>
+      <use xlink:href="#timeline" y="202"/>
+      <use xlink:href="#nonlethal" x="182" y="202"/>
+      <use xlink:href="#nonlethal" x="274" y="202"/>
+      <use xlink:href="#lethal" x="366" y="202"/>
+      <use xlink:href="#lethal" x="458" y="202"/>
+      <g fill="#135779" font-size="25" font-weight="700">
+        <text x="603" y="145">2</text>
+        <text x="603" y="210">2</text>
+      </g>
+      <g font-size="23" font-weight="700" fill="#173853">
+        <text x="761" y="145">1 · 1 · 0 · 0</text>
+        <text x="761" y="210">0 · 0 · 1 · 1</text>
+      </g>
+    </g>
+    <rect y="248" width="880" height="112" fill="#f0f6fa"/>
+    <path d="M440 266 V342" stroke="#c0d3e1"/>
+    <g fill="#115c87" font-size="20" font-weight="700">
+      <text x="28" y="282">Event-count models</text>
+      <text x="466" y="282">Trajectory models</text>
+    </g>
+    <text x="28" y="311">How much do contact or killing rates vary</text>
+    <text x="28" y="334">across cells and donors?</text>
+    <text x="466" y="311">Do earlier contact outcomes predict whether</text>
+    <text x="466" y="334">the next contact is lethal?</text>
+    <text x="440" y="390" text-anchor="middle" fill="#35526b" font-size="16">Bayes factors compare the evidence for competing models within each analysis.</text>
+  </g>
+</svg>
